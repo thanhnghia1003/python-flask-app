@@ -1,4 +1,4 @@
-name: Deploy Python App
+name: Deploy Python App to Render
 
 on:
   push:
@@ -8,13 +8,5 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-
-      - name: Deploy via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          server-dir: ./python-app/
+      - name: Trigger Render Deploy Hook
+        run: curl -fsSL -X POST "${{ secrets.NGHIA_HI_HI }}"
